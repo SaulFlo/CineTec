@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
-<ScrollPane fitToWidth="true" style="-fx-background: #121212; -fx-border-color: #121212;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1">
+<ScrollPane fitToWidth="true"  fx:controller="org.example.cinetec.controllers.clientes.ClienteCarteleraController"   style="-fx-background: #121212; -fx-border-color: #121212;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1">
     <content>
         <VBox style="-fx-background-color: #121212;">
             <children>

@@ -16,7 +16,8 @@ public class PeliculaDAO {
     }
 
     public PeliculaModel findById(int id) throws SQLException {
-        String sql = "SELECT * FROM pelicula WHERE id_pelicula = ?";
+        // CORREGIDO: peliculas (plural) y id_pelicula
+        String sql = "SELECT * FROM peliculas WHERE id_pelicula = ?";
         PreparedStatement stmt = connection.prepareStatement(sql);
         stmt.setInt(1, id);
 
@@ -28,7 +29,8 @@ public class PeliculaDAO {
     }
 
     public List<PeliculaModel> findAll() throws SQLException {
-        String sql = "SELECT * FROM pelicula";
+        // CORREGIDO: peliculas (plural)
+        String sql = "SELECT * FROM peliculas";
         PreparedStatement stmt = connection.prepareStatement(sql);
         ResultSet rs = stmt.executeQuery();
 
@@ -42,8 +44,9 @@ public class PeliculaDAO {
     }
 
     public boolean insert(PeliculaModel p) throws SQLException {
+        // CORREGIDO: Nombre de tabla 'peliculas' y nombres de columnas (titulo_pelicula, etc.)
         String sql = """
-        INSERT INTO pelicula (titulo, descripcion, director, productora,
+        INSERT INTO peliculas (titulo_pelicula, descripcion_pelicula, director_pelicula, productora_pelicula,
                               fecha_lanzamiento, fecha_salida, clasificacion,
                               duracion, portada, activa, creado_por)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -69,9 +72,10 @@ public class PeliculaDAO {
 
 
     public boolean update(PeliculaModel p) throws SQLException {
+        // CORREGIDO: Nombre de tabla y columnas
         String sql = """
-            UPDATE pelicula SET
-            titulo = ?, descripcion = ?, director = ?, productora = ?,
+            UPDATE peliculas SET
+            titulo_pelicula = ?, descripcion_pelicula = ?, director_pelicula = ?, productora_pelicula = ?,
             fecha_lanzamiento = ?, fecha_salida = ?, clasificacion = ?,
             duracion = ?, portada = ?, activa = ?, creado_por = ?
             WHERE id_pelicula = ?
@@ -96,19 +100,21 @@ public class PeliculaDAO {
     }
 
     public boolean delete(int id) throws SQLException {
-        String sql = "DELETE FROM pelicula WHERE id_pelicula = ?";
+        // CORREGIDO: peliculas
+        String sql = "DELETE FROM peliculas WHERE id_pelicula = ?";
         PreparedStatement stmt = connection.prepareStatement(sql);
         stmt.setInt(1, id);
         return stmt.executeUpdate() > 0;
     }
 
     private PeliculaModel mapRow(ResultSet rs) throws SQLException {
+        // CORREGIDO: Aquí leemos las columnas con el nombre EXACTO de la BD
         return new PeliculaModel.Builder()
                 .withIdPelicula(rs.getInt("id_pelicula"))
-                .withTitulo(rs.getString("titulo"))
-                .withDescripcion(rs.getString("descripcion"))
-                .withDirector(rs.getString("director"))
-                .withProductora(rs.getString("productora"))
+                .withTitulo(rs.getString("titulo_pelicula"))           // Antes decía "titulo"
+                .withDescripcion(rs.getString("descripcion_pelicula")) // Antes decía "descripcion"
+                .withDirector(rs.getString("director_pelicula"))       // Antes decía "director"
+                .withProductora(rs.getString("productora_pelicula"))   // Antes decía "productora"
                 .withFechaLanzamiento(rs.getDate("fecha_lanzamiento") != null ?
                         rs.getDate("fecha_lanzamiento").toLocalDate() : null)
                 .withFechaSalida(rs.getDate("fecha_salida") != null ?

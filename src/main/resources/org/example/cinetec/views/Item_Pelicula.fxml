@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="cardContainer" alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="330.0" prefWidth="180.0" spacing="10.0" styleClass="movie-card" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.cinetec.controllers.clientes.ItemPeliculaController">
+    <children>
+        <ImageView fx:id="imgPoster" fitHeight="250.0" fitWidth="180.0" pickOnBounds="true" />
+
+        <Label fx:id="lblTitulo" maxWidth="180.0" style="-fx-font-weight: bold; -fx-text-fill: white; -fx-font-size: 14px;" text="Título de la Película" wrapText="true">
+            <VBox.margin>
+                <Insets left="5.0" right="5.0" />
+            </VBox.margin>
+        </Label>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label fx:id="lblClasificacion" style="-fx-background-color: #E50914; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 2 6; -fx-font-size: 10px;" text="B-15" />
+                <Label fx:id="lblDuracion" style="-fx-text-fill: #aaa; -fx-font-size: 11px;" text="120 min" />
+            </children>
+            <VBox.margin>
+                <Insets left="5.0" right="5.0" />
+            </VBox.margin>
+        </HBox>
+    </children>
+    <padding>
+        <Insets bottom="10.0" />
+    </padding>
+    <style>
+        -fx-cursor: hand;
+        -fx-background-color: #1a1a1a;
+        -fx-background-radius: 5;
+    </style>
+</VBox>

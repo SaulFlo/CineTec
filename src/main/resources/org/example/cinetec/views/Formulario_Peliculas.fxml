@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox fx:controller="org.example.cinetec.controllers.admins.AdminFormularioController" styleClass="card" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <children>
+        <VBox alignment="TOP_CENTER" spacing="10.0">
+            <Label styleClass="title-4" text="Poster" />
+
+            <StackPane fx:id="btnSubirImagen" prefHeight="300.0" prefWidth="200.0" style="-fx-border-color: #666; -fx-border-style: dashed; -fx-cursor: hand;">
+                <children>
+                    <ImageView fx:id="imgPreview" fitHeight="290.0" fitWidth="190.0" preserveRatio="true" />
+                    <Label fx:id="lblInstruccion" text="Clic para subir imagen" textAlignment="CENTER" wrapText="true" />
+                </children>
+            </StackPane>
+
+            <Label fx:id="lblRutaImagen" visible="false" />
+        </VBox>
+
+        <VBox prefWidth="400.0" spacing="15.0" HBox.hgrow="ALWAYS">
+            <Label styleClass="title-3" text="Datos de la Película" />
+
+            <VBox spacing="5">
+                <Label text="Título:" />
+                <TextField fx:id="txtTitulo" promptText="Introduzca aqui el titulo del filme" />
+            </VBox>
+
+            <HBox spacing="15">
+                <VBox spacing="5">
+                    <Label text="Clasificación:" />
+                    <ComboBox fx:id="cmbClasificacion" prefWidth="120.0">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="AA" />
+                                <String fx:value="A" />
+                                <String fx:value="B" />
+                                <String fx:value="B-15" />
+                                <String fx:value="C" />
+                            </FXCollections>
+                        </items>
+                    </ComboBox>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Duración (min):" />
+                    <TextField fx:id="txtDuracion" prefWidth="100.0" promptText="Ej. 120" />
+                </VBox>
+            </HBox>
+
+            <VBox spacing="5">
+                <Label text="Director:" />
+                <TextField fx:id="txtDirector" promptText="Introduzca el nombre del director del filme" />
+            </VBox>
+
+            <VBox spacing="5" VBox.vgrow="ALWAYS">
+                <Label text="Sinopsis / Descripción:" />
+                <TextArea fx:id="txtDescripcion" prefHeight="100.0" promptText="Escribe de qué trata la película..." wrapText="true" />
+            </VBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button fx:id="btnCancelar" styleClass="flat" text="Cancelar" />
+                <Button fx:id="btnGuardar" styleClass="accent" text="Guardar Película" />
+            </HBox>
+        </VBox>
+
+    </children>
+</HBox>

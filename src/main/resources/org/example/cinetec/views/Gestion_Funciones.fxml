@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="20.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:controller="org.example.cinetec.controllers.admins.AdminFuncionesController" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
 
     <padding>
         <Insets bottom="20" left="20" right="20" top="20" />
@@ -19,30 +19,36 @@
     <children>
         <HBox alignment="CENTER_LEFT" spacing="15.0">
             <children>
-                <Button minWidth="100.0" style="-fx-text-fill: white;" styleClass="action-btn" text="Volver" />
+                <Button fx:id="btnVolver" minWidth="80.0" styleClass="flat" text="⬅ Volver" />
 
-                <Label styleClass="header-title" text="Programacion de funciones" />
+                <Label styleClass="title-3" text="Programación de Funciones" />
 
                 <Region HBox.hgrow="ALWAYS" />
 
-                <Label style="-fx-text-fill: white;" text="Fecha:" />
-                <DatePicker prefWidth="150.0" styleClass="combo-box" />
-                <Button styleClass="action-btn" text="Crear funcion" />
+                <Label text="Ver funciones del día:" style="-fx-text-fill: -color-fg-muted;" />
+
+                <DatePicker fx:id="dpFecha" prefWidth="150.0" promptText="Selecciona fecha" />
+
+                <Button fx:id="btnCrearFuncion" styleClass="accent" text="+ Nueva Función" />
             </children>
         </HBox>
 
-        <TableView VBox.vgrow="ALWAYS">
+        <TableView fx:id="tblFunciones" VBox.vgrow="ALWAYS" styleClass="striped">
             <columns>
-                <TableColumn text="Hora inicio" />
-                <TableColumn text="Pelicula" />
-            <TableColumn text="Hora Fin" />
-                <TableColumn text="Sala" />
-                <TableColumn text="Tipo de sala" />
-                <TableColumn text="Asientos vendidos" />
+                <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                <TableColumn fx:id="colPelicula" prefWidth="200.0" text="Película" />
+                <TableColumn fx:id="colSala" prefWidth="100.0" text="Sala" />
+                <TableColumn fx:id="colHorario" prefWidth="100.0" text="Hora Inicio" />
+                <TableColumn fx:id="colPrecio" prefWidth="100.0" text="Precio Gral." />
+                <TableColumn fx:id="colVendidos" prefWidth="100.0" text="Boletos Vendidos" />
+                <TableColumn fx:id="colAcciones" prefWidth="100.0" text="Acciones" />
             </columns>
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
             </columnResizePolicy>
+            <placeholder>
+                <Label text="No hay funciones programadas para este día."/>
+            </placeholder>
         </TableView>
     </children>
 </VBox>

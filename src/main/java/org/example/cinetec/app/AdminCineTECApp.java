@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import atlantafx.base.theme.Dracula;
 
 import java.io.IOException;
 
@@ -13,6 +14,8 @@ public class AdminCineTECApp extends Application {
     @Override
     public void start(Stage stage) {
         try {
+
+            Application.setUserAgentStylesheet(new Dracula().getUserAgentStylesheet());
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/cinetec/views/AdminLogin.fxml"));
 
