@@ -14,6 +14,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import org.example.cinetec.dao.AdminDAO;
 import org.example.cinetec.models.AdminModel;
+import org.example.cinetec.models.sala.SalaModel;
 import org.example.cinetec.utils.EncripHash;
 
 import java.io.IOException;
@@ -34,12 +35,15 @@ public class AdminLoginController {
     @FXML
     public void initialize() {
         try{
+
             AdminModel admin;
             EncripHash hash = EncripHash.getInstance();
             admin = new AdminModel(0, "OwenAdmin", hash.encriptar("Owen2025"), "Owen Hernandez");
             adminDAO.insert(admin);
             admin = new AdminModel(0, "SaulAdmin", hash.encriptar("Saul2025"), "Saul Flores");
             adminDAO.insert(admin);
+            SalaModel salaModel = new SalaModel();
+            salaModel.iniciarlizarSalas();
         }catch (SQLException e){
 
         }

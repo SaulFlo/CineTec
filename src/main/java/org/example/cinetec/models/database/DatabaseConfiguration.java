@@ -10,7 +10,7 @@ public class DatabaseConfiguration {
     private DatabaseConfiguration() {
         this.URL = "jdbc:mysql://localhost:3306/cine";
         this.USER = "root";
-        this.PASSWORD = "2005";
+        this.PASSWORD = "B23070161";
     }
 
     public static DatabaseConfiguration getInstance() {

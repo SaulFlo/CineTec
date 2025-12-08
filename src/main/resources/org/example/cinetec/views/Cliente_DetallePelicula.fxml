@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:controller="org.example.cinetec.controllers.clientes.ClienteDetallePeliculaController"
+      spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+
+    <padding>
+        <Insets bottom="30" left="30" right="30" top="30" />
+    </padding>
+
+    <HBox>
+        <Button fx:id="btnRegresar" text="⬅ Volver a Cartelera" styleClass="flat" />
+    </HBox>
+
+    <HBox spacing="30.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="10" alignment="TOP_CENTER" maxWidth="250.0">
+            <ImageView fx:id="imgPoster" fitHeight="350.0" fitWidth="230.0" preserveRatio="true" />
+            <Label fx:id="lblEstado" text="Disponible Hoy" style="-fx-text-fill: #2e7d32; -fx-font-weight: bold;" />
+        </VBox>
+
+        <VBox spacing="15.0" HBox.hgrow="ALWAYS">
+
+            <Label fx:id="lblTitulo" styleClass="title-1" text="Título de la Película" wrapText="true" />
+
+            <HBox spacing="15">
+                <Label fx:id="lblClasificacion" style="-fx-background-color: #E50914; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 2 8;" text="B-15" />
+                <Label fx:id="lblDuracion" style="-fx-text-fill: #aaa;" text="120 min" />
+                <Label fx:id="lblDirector" style="-fx-text-fill: #aaa;" text="Director: Christopher Nolan" />
+            </HBox>
+
+            <Label text="Sinopsis" styleClass="title-4" />
+            <TextArea fx:id="txtSinopsis" editable="false" wrapText="true" prefHeight="100.0" style="-fx-background-color: transparent;" />
+
+            <Label text="Horarios Disponibles (Hoy)" styleClass="title-3" />
+
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                <content>
+                    <FlowPane fx:id="containerHorarios" hgap="15" vgap="15" style="-fx-padding: 10;">
+                        <Button text="14:30 | IMAX" styleClass="accent" />
+                        <Button text="18:00 | VIP" styleClass="accent" />
+                    </FlowPane>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </HBox>
+</VBox>

@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<StackPane xmlns="http://javafx.com/javafx/17.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.cinetec.controllers.login.UserRegistroController">
+<StackPane fx:controller="org.example.cinetec.controllers.login.UserRegistroController" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
 
-    <style>
-        -fx-background-color: #121212;
-    </style>
-
-    <VBox alignment="CENTER" maxWidth="550.0" prefWidth="400.0" spacing="15.0" style="-fx-background-color: #1E1E1E; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, black, 20, 0.5, 0, 0);">
+    <VBox alignment="CENTER" maxWidth="450.0" spacing="15.0" styleClass="card">
 
         <padding>
             <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
@@ -18,41 +20,43 @@
 
         <children>
             <HBox alignment="CENTER" spacing="5.0">
-                <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;" text="Cine" />
-                <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #E50914;" text="TEC" />
+                <Label styleClass="title-1" text="Cine" />
+                <Label style="-fx-text-fill: #E50914;" styleClass="title-1" text="TEC" />
             </HBox>
 
+            <Label styleClass="title-4" text="Crear Cuenta" />
+
             <VBox spacing="5.0">
-                <Label style="-fx-text-fill: white;" text="Fecha de Nacimiento" />
-                <DatePicker fx:id="dpFechaNacimiento" maxWidth="Infinity" style="-fx-background-color: #333333;" />
+                <Label text="Nombre de Usuario" />
+                <TextField fx:id="txtNombre" maxWidth="Infinity" promptText="Sin espacios" />
             </VBox>
 
             <VBox spacing="5.0">
-                <Label style="-fx-text-fill: white;" text="Nombre de Usuario" />
-                <TextField fx:id="txtNombre" maxWidth="Infinity" style="-fx-background-color: #333333; -fx-text-fill: white; -fx-prompt-text-fill: #666666; -fx-border-color: #444444; -fx-border-radius: 5; -fx-background-radius: 5;" />
+                <Label text="Fecha de Nacimiento" />
+                <DatePicker fx:id="dpFechaNacimiento" maxWidth="Infinity" promptText="Selecciona tu fecha" />
             </VBox>
 
             <VBox spacing="5.0">
-                <Label style="-fx-text-fill: white;" text="Correo Electrónico" />
-                <TextField fx:id="txtEmail" maxWidth="Infinity" style="-fx-background-color: #333333; -fx-text-fill: white; -fx-prompt-text-fill: #666666; -fx-border-color: #444444; -fx-border-radius: 5; -fx-background-radius: 5;" />
+                <Label text="Correo Electrónico" />
+                <TextField fx:id="txtEmail" maxWidth="Infinity" promptText="nombre@ejemplo.com" />
             </VBox>
 
             <VBox spacing="5.0">
-                <Label style="-fx-text-fill: white;" text="Contraseña" />
-                <PasswordField fx:id="txtPassword" maxWidth="Infinity" style="-fx-background-color: #333333; -fx-text-fill: white; -fx-prompt-text-fill: #666666; -fx-border-color: #444444; -fx-border-radius: 5; -fx-background-radius: 5;" />
+                <Label text="Contraseña" />
+                <PasswordField fx:id="txtPassword" maxWidth="Infinity" promptText="Mínimo 8 caracteres" />
             </VBox>
 
             <VBox spacing="5.0">
-                <Label style="-fx-text-fill: white;" text="Confirmar Contraseña" />
-                <PasswordField fx:id="txtConfirmPassword" maxWidth="Infinity" style="-fx-background-color: #333333; -fx-text-fill: white; -fx-prompt-text-fill: #666666; -fx-border-color: #444444; -fx-border-radius: 5; -fx-background-radius: 5;" />
+                <Label text="Confirmar Contraseña" />
+                <PasswordField fx:id="txtConfirmPassword" maxWidth="Infinity" promptText="Repite tu contraseña" />
             </VBox>
 
-            <HBox minHeight="10" />
+            <HBox minHeight="15" />
 
-            <Button fx:id="btnRegister" maxWidth="1.7976931348623157E308" onAction="#handleRegister" styleClass="action-btn" text="Registrarse" VBox.vgrow="NEVER" />
+            <Button fx:id="btnRegister" onAction="#handleRegister" maxWidth="Infinity" styleClass="accent, large" text="Registrarse" />
 
             <HBox alignment="CENTER" spacing="5.0">
-                <Label fx:id="lblGoToLogin" style="-fx-text-fill: #E50914; -fx-cursor: hand;" text="Volver al Inicio de Sesion" underline="true" />
+                <Label fx:id="lblGoToLogin" style="-fx-text-fill: #E50914; -fx-cursor: hand;" text="← Volver al Inicio de Sesión" />
             </HBox>
 
         </children>

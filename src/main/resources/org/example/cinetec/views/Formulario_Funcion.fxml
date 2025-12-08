@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:controller="org.example.cinetec.controllers.admins.AdminFormularioFuncionController"
+      spacing="15.0" styleClass="card"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <Label styleClass="title-3" text="Programar Nueva Función" />
+
+    <VBox spacing="5">
+        <Label text="Película:" />
+        <ComboBox fx:id="cmbPelicula" prefWidth="300.0" promptText="Selecciona una película..." />
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Sala:" />
+        <ComboBox fx:id="cmbSala" prefWidth="300.0" promptText="Selecciona una sala..." />
+    </VBox>
+
+    <HBox spacing="15">
+        <VBox spacing="5">
+            <Label text="Hora (HH:MM):" />
+            <TextField fx:id="txtHora" prefWidth="140.0" promptText="Ej. 18:30" />
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Precio General ($):" />
+            <TextField fx:id="txtPrecio" prefWidth="140.0" promptText="Ej. 85.00" />
+        </VBox>
+    </HBox>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 10 0 0 0;">
+        <Button fx:id="btnCancelar" styleClass="flat" text="Cancelar" />
+        <Button fx:id="btnGuardar" styleClass="accent" text="Programar" />
+    </HBox>
+
+</VBox>
